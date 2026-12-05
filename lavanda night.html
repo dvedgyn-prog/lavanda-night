@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lavanda Night</title>
     <style>
+        /* Подключаем шрифт Bagel Fat One */
         @import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap');
 
         * {
@@ -21,6 +22,7 @@
             min-height: 100vh;
         }
 
+        /* Контейнер, имитирующий экран телефона */
         .mobile-container {
             width: 100%;
             max-width: 450px;
@@ -41,16 +43,15 @@
             left: 0;
             width: 100%;
             height: 100%;
-            /* Ссылка на твой фон со звездами */
-            background-image: url('https://files.oaiusercontent.com/file-8hY4Hq7hXqXqXqXqXqXqXqX?se=2024-11-20T10%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Dbg.jpg&sig=YOUR_SIGNATURE');
+            background-image: url('bg.jpg'); /* Твой звездный фон */
             background-size: cover;
             background-position: center;
-            opacity: 0.8;
-            /* Теперь фон не только пульсирует, но и плавно движется */
-            animation: moveStars 15s infinite alternate linear;
+            opacity: 0.7;
+            animation: starryNight 10s infinite alternate ease-in-out;
             z-index: 0;
         }
 
+        /* Все элементы поверх фона */
         .content-wrapper {
             position: relative;
             z-index: 1;
@@ -68,7 +69,7 @@
             filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
         }
 
-        /* Квадраты */
+        /* Серые плейсхолдеры (квадраты) */
         .placeholder-box {
             width: 100%;
             height: 180px;
@@ -79,24 +80,26 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
 
-        /* Подписи */
+        /* Подписи под квадратами */
         .section-title {
             color: #ffffff;
             font-size: 20px;
             text-align: center;
             margin-bottom: 30px;
             letter-spacing: 1px;
+            /* Аккуратная обводка */
             -webkit-text-stroke: 0.8px #2a1a5e;
             text-shadow: 
                 0px 2px 0px #2a1a5e,
                 0px 4px 6px rgba(0,0,0,0.4);
         }
 
-        /* Блок с фичами */
+        /* Контейнер для картинки с фичами */
         .features-container {
             width: 100%;
             margin-top: 20px;
-            background-color: #2a1a5e;
+            /* Темно-фиолетовая подложка, чтобы белый текст с картинки было видно */
+            background-color: #2a1a5e; 
             border-radius: 20px;
             padding: 10px;
             border: 3px solid #4a318f;
@@ -105,22 +108,22 @@
             justify-content: center;
         }
 
+        /* Сама картинка с фичами */
         .features-img {
             width: 100%;
             height: auto;
-            mix-blend-mode: screen; /* Делает белый фон прозрачным */
+            /* Немного смешиваем с фоном, чтобы белый прямоугольник не выделялся резко */
+            mix-blend-mode: screen; 
         }
 
-        /* Улучшенная анимация: звезды медленно плывут */
-        @keyframes moveStars {
-            0% {
-                transform: scale(1) translate(0, 0);
-            }
-            100% {
-                transform: scale(1.1) translate(-15px, -10px);
-            }
+        /* Анимация для фона */
+        @keyframes starryNight {
+            0% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.05) translateY(-5px); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 0.6; }
         }
 
+        /* Настройки для компьютеров */
         @media (min-width: 451px) {
             .mobile-container {
                 height: 100vh;
@@ -136,20 +139,24 @@
         <!-- Анимированный фон -->
         <div class="stars-animation"></div>
 
+        <!-- Основной контент -->
         <div class="content-wrapper">
             
-            <!-- Логотип (прямая ссылка) -->
-            <img src="https://files.oaiusercontent.com/file-5yY4Hq7hXqXqXqXqXqXqXqX?se=2024-11-20T10%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Dlogo.jpg&sig=YOUR_SIGNATURE" alt="Lavanda Night Logo" class="logo">
+            <!-- Твой логотип -->
+            <img src="logo.jpg" alt="Lavanda Night Logo" class="logo">
 
+            <!-- Блок 1 -->
             <div class="placeholder-box"></div>
             <div class="section-title">Create Your Characters</div>
 
+            <!-- Блок 2 -->
             <div class="placeholder-box"></div>
             <div class="section-title">Tell Your Stories</div>
 
+            <!-- Блок с фичами (на темной подложке) -->
             <div class="features-container">
-                <!-- Картинка с фичами (прямая ссылка) -->
-                <img src="https://files.oaiusercontent.com/file-3yY4Hq7hXqXqXqXqXqXqXqX?se=2024-11-20T10%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Dfeatures.jpg&sig=YOUR_SIGNATURE" alt="Lavanda Night Features" class="features-img">
+                <!-- Твоя картинка с фичами -->
+                <img src="features.jpg" alt="Lavanda Night Features" class="features-img">
             </div>
 
         </div>
